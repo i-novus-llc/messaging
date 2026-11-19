@@ -80,6 +80,7 @@ public class MessageController {
         try {
             String destination = "/exchange/" + tenantCode + "/message";
             message.setSeverityId(message.getSeverity().getId().toLowerCase());
+            //TODO - убрать после обработки null значений в n2o (NNO-13339)
             fillEmptyAlertFields(message);
             webSocketController.convertAndSendToUser(username, destination, message);
             status.setStatus(MessageStatusType.SENT);
