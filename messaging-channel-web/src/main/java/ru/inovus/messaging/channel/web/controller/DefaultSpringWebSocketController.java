@@ -14,12 +14,12 @@ public class DefaultSpringWebSocketController implements WebSocketController {
     private final SimpMessagingTemplate simpMessagingTemplate;
 
     @Override
-    public void convertAndSend(String destination, Object message) {
+    public void convertAndSend(String destination, Object message, String pageRoute) {
         simpMessagingTemplate.convertAndSend(destination, message);
     }
 
     @Override
-    public void convertAndSendToUser(String user, String destination, Object message) {
+    public void convertAndSendToUser(String user, String destination, Object message, String pageRoute) {
         simpMessagingTemplate.convertAndSend(getDestination(destination, user), message);
     }
 
