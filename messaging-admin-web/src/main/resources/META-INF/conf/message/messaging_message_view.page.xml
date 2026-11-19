@@ -61,7 +61,7 @@
                 </fields>
             </form>
         </region>
-        <table datasource="attachment_ds" visible="{attachmentEnabled == true}" depends-on="view" selection="none">
+        <table datasource="attachment_ds" visible="{attachmentEnabled == true}" selection="none">
             <columns>
                 <column text-field-id="shortFileName" label="Вложения">
                     <link>

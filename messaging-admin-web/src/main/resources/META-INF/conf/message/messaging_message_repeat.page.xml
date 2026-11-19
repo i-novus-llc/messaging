@@ -127,7 +127,7 @@
         </form>
         <table id="repeatedRecipients" datasource="ds_recipient" fetch-on-init="true" visible="true">
             <columns>
-                <column id="checked" label="">
+                <column id="checked">
                     <checkbox/>
                 </column>
                 <column text-field-id="name" label="Пользователь"/>

@@ -5,7 +5,7 @@
             <alert title="{caption}" text="{text}" color="{severityId}"  timeout="7000"/>
         </stomp-event>
         <stomp-event id="count" destination="/exchange/tenant/message.count">
-            <alert title="{caption}" text="{message_count}" color="{severityId}"  timeout="7000"/>
+            <alert text="{message_count}" timeout="7000"/>
         </stomp-event>
     </events>
 </application>

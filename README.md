@@ -19,7 +19,7 @@
 - Jooq 3
 - Liquibase 4.24
 - N2O Platform 7.0.1
-- N2O UI Framework 7.29.1
+- N2O UI Framework 7.29.30
 - Websockets
 
 # Структура проекта
