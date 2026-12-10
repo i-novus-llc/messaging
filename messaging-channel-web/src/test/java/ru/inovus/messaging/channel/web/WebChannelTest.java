@@ -13,7 +13,10 @@ import net.n2oapp.framework.config.selective.CompileInfo;
 import net.n2oapp.framework.config.test.N2oTestBase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -124,16 +127,18 @@ class WebChannelTest extends N2oTestBase {
         builder.sources(new CompileInfo("messaging.application.xml"));
     }
 
-    @Test
-    void testSendMessage() throws Exception {
+    @ParameterizedTest
+    @CsvSource({"Test caption, Message", ","})
+    @Timeout(30)
+    void testSendMessage(String caption, String text) throws Exception {
         // publish session subscribe event
         publisher.publishEvent(createSessionSubscribeEvent());
 
         // create message
         Message message = new Message();
         message.setId("72f643c6-e0fc-4c66-8a77-ea0e3652aa81");
-        message.setCaption("Test caption");
-        message.setText("Message");
+        message.setCaption(caption);
+        message.setText(text);
         message.setSeverity(Severity.WARNING);
         message.setTenantCode(TENANT_CODE);
         Recipient recipient1 = new Recipient();
@@ -160,8 +165,8 @@ class WebChannelTest extends N2oTestBase {
         Map receivedMessage = (Map) completableFuture.get();
         stompSession.disconnect();
 
-        assertThat(getTitle(getPayloadData(receivedMessage)), is(message.getCaption()));
-        assertThat(getPayloadData(receivedMessage).get("text"), is(message.getText()));
+        assertThat(getTitle(getPayloadData(receivedMessage)), is(caption));
+        assertThat(getPayloadData(receivedMessage).get("text"), is(text));
     }
 
     @Test
